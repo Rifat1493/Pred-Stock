@@ -158,7 +158,7 @@ def page_slice(selected: pd.DataFrame, page: int) -> tuple[pd.DataFrame, int, in
     return page_rows, page, first, last
 
 
-def growth_table(selected: pd.DataFrame) -> pd.DataFrame:
+def company_list_table(selected: pd.DataFrame) -> pd.DataFrame:
     if selected.empty:
         return selected
     view = selected[
@@ -241,7 +241,10 @@ def render_group_chart(group: str, companies: pd.DataFrame, prices: pd.DataFrame
     if group == GROWTH_GROUP:
         st.markdown("#### Growth companies")
         st.caption("Newest listing first. The Page column matches the chart pages above.")
-        st.dataframe(growth_table(selected), width="stretch", hide_index=True)
+    else:
+        st.markdown("#### S&P 500 companies")
+        st.caption("Largest market cap first. The Page column matches the chart pages above.")
+    st.dataframe(company_list_table(selected), width="stretch", hide_index=True)
 
 
 def render_us_explore() -> None:
