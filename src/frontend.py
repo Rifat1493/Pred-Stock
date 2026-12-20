@@ -5,6 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 from src import backend
+from src.us_stocks import render_us_dividend, render_us_explore
 
 
 @st.cache_data(show_spinner=False)
@@ -335,6 +336,8 @@ def render_app() -> None:
 
     tabs = st.tabs(
         [
+            "US Explore",
+            "US Dividend",
             "Exploration",
             "Dividends",
             "Financial Conditions",
@@ -344,12 +347,16 @@ def render_app() -> None:
     )
 
     with tabs[0]:
-        _render_exploration()
+        render_us_explore()
     with tabs[1]:
-        _render_dividends()
+        render_us_dividend()
     with tabs[2]:
-        st.write("")
+        _render_exploration()
     with tabs[3]:
-        _render_sentiment()
+        _render_dividends()
     with tabs[4]:
+        st.write("")
+    with tabs[5]:
+        _render_sentiment()
+    with tabs[6]:
         st.write("")
